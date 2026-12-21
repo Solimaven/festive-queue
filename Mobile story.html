@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FESTIVE 50% — Internal Queue Console | Allies Investors Tanzania</title>
+  <style>
+    :root {
+      --primary: #1b4ea2;
+      --primary-dark: #133978;
+      --accent-soft: rgba(27, 78, 162, 0.22);
+      --accent-text: #93c5fd;
+      --canvas-bg: #0f1115;
+      --bg: #1c1f24;
+      --card: #252930;
+      --border: #343b47;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-text: #34d399;
+      --info-bg: rgba(59, 130, 246, 0.18);
+      --info-text: #60a5fa;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --warning-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    .theme-checkbox {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--canvas-bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+    }
+
+    .story-frame {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #ffffff;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 1.24rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .hero p {
+      font-size: 0.76rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .ops-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ops-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .ops-pill strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .kpi .label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi .value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .queue-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0 2px;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      min-height: 68px;
+    }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1.25;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-confirmed { background: var(--success-bg); color: var(--success-text); }
+    .badge-production { background: var(--info-bg); color: var(--info-text); }
+    .badge-pending { background: var(--warning-bg); color: var(--warning-text); }
+
+    .story-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .story-footer strong { color: var(--text); }
+
+    .icon-moon,
+    .label-dark { display: none; }
+
+    #themeCheck:checked ~ .story-frame {
+      --accent-soft: rgba(27, 78, 162, 0.1);
+      --accent-text: #1b4ea2;
+      --canvas-bg: #e5e9f0;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dce3ec;
+      --text: #1c1f24;
+      --muted: #5b6472;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-text: #047857;
+      --info-bg: rgba(27, 78, 162, 0.12);
+      --info-text: #1b4ea2;
+      --warning-bg: rgba(217, 119, 6, 0.14);
+      --warning-text: #b45309;
+      color: #1c1f24;
+    }
+
+    #themeCheck:checked ~ .story-frame .kpi .value {
+      color: #1c1f24;
+    }
+
+    #themeCheck:checked ~ .story-frame .icon-sun,
+    #themeCheck:checked ~ .story-frame .label-light { display: none; }
+
+    #themeCheck:checked ~ .story-frame .icon-moon,
+    #themeCheck:checked ~ .story-frame .label-dark { display: inline-block; }
+
+    @media (max-width: 480px) {
+      body { padding: 0; }
+      .story-frame {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px);
+      }
+      .queue-list {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="themeCheck" class="theme-checkbox" aria-label="Toggle light and dark theme" />
+
+  <main class="story-frame">
+    <div class="top-bar">
+      <span class="live-badge"><span class="dot"></span>Queue Active</span>
+      <label for="themeCheck" class="theme-toggle" id="themeToggle">
+        <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="label-light">Light</span>
+        <span class="label-dark">Dark</span>
+      </label>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Allies Investors Tanzania • Internal Ops</div>
+      <h1>FESTIVE 50% Queue Monitor</h1>
+      <p>Batch #01 • Dec 21–31, 2026 • Studio intake &amp; payment log</p>
+    </section>
+
+    <section class="ops-strip">
+      <div class="ops-pill">Lock Rule<strong>Same-Day Pay</strong></div>
+      <div class="ops-pill">Intake Mode<strong>Manual Log</strong></div>
+      <div class="ops-pill">Desk<strong>Mbeya / DSM</strong></div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Total</div><div class="value">10</div></div>
+      <div class="kpi"><div class="label">Confirmed</div><div class="value">7</div></div>
+      <div class="kpi"><div class="label">In Prod</div><div class="value">2</div></div>
+      <div class="kpi"><div class="label">Pending</div><div class="value">1</div></div>
+    </section>
+
+    <section class="queue-card">
+      <div class="queue-header">
+        <span>Logged Bookings (10)</span>
+        <span>Status</span>
+      </div>
+
+      <div class="queue-list">
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-8K3P2 • M**** Mini Mart</div>
+            <div class="meta">Social Packs • 19:21 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-4M9R7 • K**** Bakery TZ</div>
+            <div class="meta">Poster Pack • 19:08 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-2X6N5 • S**** Salon &amp; Spa</div>
+            <div class="meta">Logo / Brand ID • 18:54 EAT</div>
+          </div>
+          <span class="badge badge-pending">Pending Pay</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-9Q4T8 • B**** Hardware</div>
+            <div class="meta">Promo Art Pack • 18:36 EAT</div>
+          </div>
+          <span class="badge badge-production">In Production</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-7H2W3 • N**** Thrift Hub</div>
+            <div class="meta">Social Packs • 18:19 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-5J8L1 • A**** Bites Mbeya</div>
+            <div class="meta">Poster Pack • 18:02 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-3D7C4 • R**** Mobile Care</div>
+            <div class="meta">Logo / Brand ID • 17:45 EAT</div>
+          </div>
+          <span class="badge badge-production">In Production</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-6P2V9 • T**** Agro Vet</div>
+            <div class="meta">Promo Art Pack • 17:31 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-1Z5M8 • D**** Tailoring</div>
+            <div class="meta">Social Packs • 17:18 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+
+        <div class="row">
+          <div class="row-main">
+            <div class="code">F50-4N8K2 • J**** Fresh Mart</div>
+            <div class="meta">Logo / Brand ID • 17:05 EAT</div>
+          </div>
+          <span class="badge badge-confirmed">Confirmed</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="story-footer">
+      <span><strong>linktr.ee/alliesinvestorstz</strong></span>
+      <span><strong>+255 769 567 263</strong></span>
+    </footer>
+  </main>
+
+  <script>
+    const checkbox = document.getElementById("themeCheck");
+    if (checkbox) {
+      checkbox.addEventListener("change", () => {
+        document.documentElement.setAttribute("data-theme", checkbox.checked ? "light" : "dark");
+      });
+    }
+  </script>
+</body>
+</html>
