@@ -237,7 +237,7 @@
     }
 
     .meter-fill {
-      width: 66.7%;
+      width: 69.2%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--blue-glow), var(--ok));
@@ -544,7 +544,7 @@
     .icon-moon,
     .label-dark { display: none; }
 
-    /* Light Theme (supports both #themeCheck ~ siblings and JS body.light-mode / html[data-theme="light"]) */
+    /* Light Theme */
     #themeCheck:checked ~ .frame,
     #themeCheck:checked ~ .mobile-dock,
     body.light-mode,
@@ -617,94 +617,160 @@
     </header>
 
     <section class="kpi-matrix">
-      <div class="kpi-tile accent"><div class="k-label">Total</div><div class="k-num">18</div></div>
-      <div class="kpi-tile ok"><div class="k-label">Confirmed</div><div class="k-num">12</div></div>
-      <div class="kpi-tile prod"><div class="k-label">In Prod</div><div class="k-num">4</div></div>
-      <div class="kpi-tile warn"><div class="k-label">Pending</div><div class="k-num">2</div></div>
+      <div class="kpi-tile accent"><div class="k-label">Total</div><div class="k-num">26</div></div>
+      <div class="kpi-tile ok"><div class="k-label">Confirmed</div><div class="k-num">18</div></div>
+      <div class="kpi-tile prod"><div class="k-label">In Prod</div><div class="k-num">5</div></div>
+      <div class="kpi-tile warn"><div class="k-label">Pending</div><div class="k-num">3</div></div>
     </section>
 
     <section class="velocity-card">
       <div class="vel-head">
         <strong>Settlement Ratio</strong>
-        <span>12 / 18 Paid (67%)</span>
+        <span>18 / 26 Paid (69%)</span>
       </div>
       <div class="meter-track"><div class="meter-fill"></div></div>
       <div class="vel-foot">
-        <span>Dec 21–31, 2026</span>
-        <span>Updated 18:05 EAT</span>
+        <span>Day 3 • Dec 21–31, 2026</span>
+        <span>Updated 08:45 EAT</span>
       </div>
     </section>
 
     <section class="tabs-wrap">
       <div class="tabs" role="tablist" aria-label="Filter bookings by status">
-        <label for="tabAll" class="tab-btn">All (18)</label>
-        <label for="tabConfirmed" class="tab-btn">Confirmed (12)</label>
-        <label for="tabProd" class="tab-btn">In Prod (4)</label>
-        <label for="tabPending" class="tab-btn">Pending (2)</label>
+        <label for="tabAll" class="tab-btn">All (26)</label>
+        <label for="tabConfirmed" class="tab-btn">Confirmed (18)</label>
+        <label for="tabProd" class="tab-btn">In Prod (5)</label>
+        <label for="tabPending" class="tab-btn">Pending (3)</label>
       </div>
     </section>
 
     <section class="queue-list" id="queueList">
-      <button type="button" class="entry" data-status="production" data-code="F50-7C4M2 • H**** Studio" data-pack="Promo Art Pack" data-time="Today, 17:52 EAT" data-label="In Production" data-channel="Manual WhatsApp Log" data-desk="Mbeya Desk" data-note="Brief received; first draft layout in progress.">
+      <!-- Day 3 Morning Intake -->
+      <button type="button" class="entry" data-status="pending" data-code="F50-8M4K1 • U**** Cosmetics" data-pack="Social Packs" data-time="Today, 08:32 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Morning inquiry logged; deposit link shared via WhatsApp.">
         <div class="entry-left">
-          <div class="code">F50-7C4M2 • H**** Studio</div>
-          <div class="meta">Promo Art Pack • Today, 17:52 EAT</div>
-        </div>
-        <span class="status s-production">In Production</span>
-      </button>
-
-      <button type="button" class="entry" data-status="pending" data-code="F50-5V8R9 • Z**** Supplies" data-pack="Social Packs" data-time="Today, 16:40 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Same-day lock window active; receipt pending verification.">
-        <div class="entry-left">
-          <div class="code">F50-5V8R9 • Z**** Supplies</div>
-          <div class="meta">Social Packs • Today, 16:40 EAT</div>
+          <div class="code">F50-8M4K1 • U**** Cosmetics</div>
+          <div class="meta">Social Packs • Today, 08:32 EAT</div>
         </div>
         <span class="status s-pending">Pending Pay</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-2K6N1 • C**** Pharmacy" data-pack="Logo / Brand ID" data-time="Today, 15:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot locked in Batch #01; queued for creative kickoff.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-3R9N6 • W**** Car Wash" data-pack="Poster Pack" data-time="Today, 08:14 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Early morning settlement verified; queued for print &amp; story layout.">
         <div class="entry-left">
-          <div class="code">F50-2K6N1 • C**** Pharmacy</div>
-          <div class="meta">Logo / Brand ID • Today, 15:18 EAT</div>
+          <div class="code">F50-3R9N6 • W**** Car Wash</div>
+          <div class="meta">Poster Pack • Today, 08:14 EAT</div>
         </div>
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-8W3T4 • O**** Express TZ" data-pack="Poster Pack" data-time="Today, 13:45 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Payment logged; print &amp; story specs confirmed.">
+      <button type="button" class="entry" data-status="production" data-code="F50-6T2P8 • V**** Interiors" data-pack="Logo / Brand ID" data-time="Dec 22, 21:40 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Concept grid sketching underway for primary wordmark.">
         <div class="entry-left">
-          <div class="code">F50-8W3T4 • O**** Express TZ</div>
-          <div class="meta">Poster Pack • Today, 13:45 EAT</div>
-        </div>
-        <span class="status s-confirmed">Confirmed</span>
-      </button>
-
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-9T4K6 • E**** Logistics" data-pack="Logo / Brand ID" data-time="Today, 11:34 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled today; moved from Pending Pay to Confirmed.">
-        <div class="entry-left">
-          <div class="code">F50-9T4K6 • E**** Logistics</div>
-          <div class="meta">Logo / Brand ID • Today, 11:34 EAT</div>
-        </div>
-        <span class="status s-confirmed">Confirmed</span>
-      </button>
-
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-3W7P1 • L**** Boutique" data-pack="Social Packs" data-time="Today, 11:12 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed for Batch #01 carousel &amp; story deliverables.">
-        <div class="entry-left">
-          <div class="code">F50-3W7P1 • L**** Boutique</div>
-          <div class="meta">Social Packs • Today, 11:12 EAT</div>
-        </div>
-        <span class="status s-confirmed">Confirmed</span>
-      </button>
-
-      <button type="button" class="entry" data-status="production" data-code="F50-6R2M8 • P**** Coffee Bar" data-pack="Poster Pack" data-time="Today, 10:48 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Typography grid locked; export check queued.">
-        <div class="entry-left">
-          <div class="code">F50-6R2M8 • P**** Coffee Bar</div>
-          <div class="meta">Poster Pack • Today, 10:48 EAT</div>
+          <div class="code">F50-6T2P8 • V**** Interiors</div>
+          <div class="meta">Logo / Brand ID • Dec 22, 21:40 EAT</div>
         </div>
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Y5J9 • G**** Auto Parts" data-pack="Promo Art Pack" data-time="Today, 10:15 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot secured; reference assets logged.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-9K5D2 • F**** Grill TZ" data-pack="Promo Art Pack" data-time="Dec 22, 20:55 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Menu promo assets confirmed; creative kickoff scheduled.">
+        <div class="entry-left">
+          <div class="code">F50-9K5D2 • F**** Grill TZ</div>
+          <div class="meta">Promo Art Pack • Dec 22, 20:55 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2L7W4 • Q**** Electronics" data-pack="Social Packs" data-time="Dec 22, 20:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled late evening; product shots received.">
+        <div class="entry-left">
+          <div class="code">F50-2L7W4 • Q**** Electronics</div>
+          <div class="meta">Social Packs • Dec 22, 20:18 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-5X1C9 • Y**** Opticians" data-pack="Poster Pack" data-time="Dec 22, 19:47 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Deposit confirmed; festive discount copy approved.">
+        <div class="entry-left">
+          <div class="code">F50-5X1C9 • Y**** Opticians</div>
+          <div class="meta">Poster Pack • Dec 22, 19:47 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-7N3J5 • I**** Catering" data-pack="Promo Art Pack" data-time="Dec 22, 19:10 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Batch #01 slot locked; brief verified by desk.">
+        <div class="entry-left">
+          <div class="code">F50-7N3J5 • I**** Catering</div>
+          <div class="meta">Promo Art Pack • Dec 22, 19:10 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-4B8H3 • E**** Pharmacy II" data-pack="Logo / Brand ID" data-time="Dec 22, 18:28 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Second branch identity refresh confirmed and queued.">
+        <div class="entry-left">
+          <div class="code">F50-4B8H3 • E**** Pharmacy II</div>
+          <div class="meta">Logo / Brand ID • Dec 22, 18:28 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <!-- Earlier Entries (Dec 21–22) -->
+      <button type="button" class="entry" data-status="production" data-code="F50-7C4M2 • H**** Studio" data-pack="Promo Art Pack" data-time="Dec 22, 17:52 EAT" data-label="In Production" data-channel="Manual WhatsApp Log" data-desk="Mbeya Desk" data-note="Brief received; first draft layout in progress.">
+        <div class="entry-left">
+          <div class="code">F50-7C4M2 • H**** Studio</div>
+          <div class="meta">Promo Art Pack • Dec 22, 17:52 EAT</div>
+        </div>
+        <span class="status s-production">In Production</span>
+      </button>
+
+      <button type="button" class="entry" data-status="pending" data-code="F50-5V8R9 • Z**** Supplies" data-pack="Social Packs" data-time="Dec 22, 16:40 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Same-day lock window active; receipt pending verification.">
+        <div class="entry-left">
+          <div class="code">F50-5V8R9 • Z**** Supplies</div>
+          <div class="meta">Social Packs • Dec 22, 16:40 EAT</div>
+        </div>
+        <span class="status s-pending">Pending Pay</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2K6N1 • C**** Pharmacy" data-pack="Logo / Brand ID" data-time="Dec 22, 15:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot locked in Batch #01; queued for creative kickoff.">
+        <div class="entry-left">
+          <div class="code">F50-2K6N1 • C**** Pharmacy</div>
+          <div class="meta">Logo / Brand ID • Dec 22, 15:18 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-8W3T4 • O**** Express TZ" data-pack="Poster Pack" data-time="Dec 22, 13:45 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Payment logged; print &amp; story specs confirmed.">
+        <div class="entry-left">
+          <div class="code">F50-8W3T4 • O**** Express TZ</div>
+          <div class="meta">Poster Pack • Dec 22, 13:45 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-9T4K6 • E**** Logistics" data-pack="Logo / Brand ID" data-time="Dec 22, 11:34 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled; moved from Pending Pay to Confirmed.">
+        <div class="entry-left">
+          <div class="code">F50-9T4K6 • E**** Logistics</div>
+          <div class="meta">Logo / Brand ID • Dec 22, 11:34 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-3W7P1 • L**** Boutique" data-pack="Social Packs" data-time="Dec 22, 11:12 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed for Batch #01 carousel &amp; story deliverables.">
+        <div class="entry-left">
+          <div class="code">F50-3W7P1 • L**** Boutique</div>
+          <div class="meta">Social Packs • Dec 22, 11:12 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="production" data-code="F50-6R2M8 • P**** Coffee Bar" data-pack="Poster Pack" data-time="Dec 22, 10:48 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Typography grid locked; export check queued.">
+        <div class="entry-left">
+          <div class="code">F50-6R2M8 • P**** Coffee Bar</div>
+          <div class="meta">Poster Pack • Dec 22, 10:48 EAT</div>
+        </div>
+        <span class="status s-production">In Production</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Y5J9 • G**** Auto Parts" data-pack="Promo Art Pack" data-time="Dec 22, 10:15 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot secured; reference assets logged.">
         <div class="entry-left">
           <div class="code">F50-1Y5J9 • G**** Auto Parts</div>
-          <div class="meta">Promo Art Pack • Today, 10:15 EAT</div>
+          <div class="meta">Promo Art Pack • Dec 22, 10:15 EAT</div>
         </div>
         <span class="status s-confirmed">Confirmed</span>
       </button>
@@ -802,21 +868,21 @@
       <div class="drawer-head">
         <div>
           <div class="eyebrow">Booking Inspector • Batch #01</div>
-          <div class="drawer-code" id="drawerCode">F50-7C4M2 • H**** Studio</div>
+          <div class="drawer-code" id="drawerCode">F50-8M4K1 • U**** Cosmetics</div>
         </div>
         <button type="button" class="close-btn" id="closeDrawer">Close</button>
       </div>
 
       <div class="spec-grid">
-        <div class="spec-box"><span>Status</span><strong id="drawerStatus">In Production</strong></div>
-        <div class="spec-box"><span>Package</span><strong id="drawerPack">Promo Art Pack</strong></div>
-        <div class="spec-box"><span>Logged</span><strong id="drawerTime">Today, 17:52 EAT</strong></div>
-        <div class="spec-box"><span>Desk / Channel</span><strong id="drawerChannel">Mbeya Desk • Manual Log</strong></div>
+        <div class="spec-box"><span>Status</span><strong id="drawerStatus">Pending Pay</strong></div>
+        <div class="spec-box"><span>Package</span><strong id="drawerPack">Social Packs</strong></div>
+        <div class="spec-box"><span>Logged</span><strong id="drawerTime">Today, 08:32 EAT</strong></div>
+        <div class="spec-box"><span>Desk / Channel</span><strong id="drawerChannel">DSM Desk • Awaiting Lipa Namba</strong></div>
       </div>
 
       <div class="checklist">
         <strong>Ops Note</strong>
-        <p id="drawerNote">Brief received; first draft layout in progress.</p>
+        <p id="drawerNote">Morning inquiry logged; deposit link shared via WhatsApp.</p>
       </div>
 
       <div class="drawer-actions">
