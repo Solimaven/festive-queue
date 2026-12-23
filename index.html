@@ -69,44 +69,24 @@
 
     .cmd-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px 12px;
-      padding-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
 
     .brand-lockup {
       display: flex;
-      align-items: center;
-      gap: 11px;
+      flex-direction: column;
       min-width: 0;
-      flex: 1 1 200px;
-    }
-
-    .brand-lockup > div:last-child {
-      min-width: 0;
-    }
-
-    .mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-glow));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      box-shadow: 0 10px 22px rgba(27, 78, 162, 0.38);
+      flex: 1 1 auto;
     }
 
     .eyebrow {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
       white-space: nowrap;
@@ -115,29 +95,31 @@
     }
 
     h1 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-top: 2px;
       line-height: 1.15;
       color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cmd-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
-      margin-left: auto;
     }
 
     .pill-live {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 5px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--ok);
       background: var(--ok-bg);
@@ -146,8 +128,8 @@
     }
 
     .pulse {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--ok);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
@@ -157,17 +139,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 6px 11px;
+      gap: 5px;
+      min-height: 32px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--panel-2);
       border: 1px solid var(--line);
       color: var(--ink);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
 
     .kpi-matrix {
@@ -593,21 +576,18 @@
   <main class="frame">
     <header class="cmd-bar">
       <div class="brand-lockup">
-        <div class="mark">AI</div>
-        <div>
-          <div class="eyebrow">Allies Investors TZ • Batch #01</div>
-          <h1>FESTIVE 50% Queue</h1>
-        </div>
+        <div class="eyebrow">Allies Investors TZ • Batch #01</div>
+        <h1>FESTIVE 50% Queue</h1>
       </div>
 
       <div class="cmd-actions">
         <span class="pill-live"><span class="pulse"></span>Live</span>
         <label for="themeCheck" class="theme-toggle" id="themeToggle">
-          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <span class="label-light">Light</span>
@@ -645,7 +625,6 @@
     </section>
 
     <section class="queue-list" id="queueList">
-      <!-- Day 3 Morning Intake -->
       <button type="button" class="entry" data-status="pending" data-code="F50-8M4K1 • U**** Cosmetics" data-pack="Social Packs" data-time="Today, 08:32 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Morning inquiry logged; deposit link shared via WhatsApp.">
         <div class="entry-left">
           <div class="code">F50-8M4K1 • U**** Cosmetics</div>
@@ -710,7 +689,6 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <!-- Earlier Entries (Dec 21–22) -->
       <button type="button" class="entry" data-status="production" data-code="F50-7C4M2 • H**** Studio" data-pack="Promo Art Pack" data-time="Dec 22, 17:52 EAT" data-label="In Production" data-channel="Manual WhatsApp Log" data-desk="Mbeya Desk" data-note="Brief received; first draft layout in progress.">
         <div class="entry-left">
           <div class="code">F50-7C4M2 • H**** Studio</div>
