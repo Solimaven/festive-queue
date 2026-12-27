@@ -154,6 +154,11 @@
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
     }
 
     .closed-banner {
@@ -303,6 +308,11 @@
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.95);
     }
 
     #tabAll:checked ~ .frame label[for="tabAll"],
@@ -320,6 +330,8 @@
     }
 
     .entry {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       text-align: left;
       display: flex;
@@ -332,12 +344,49 @@
       border: 1px solid var(--line);
       min-height: 70px;
       cursor: pointer;
-      transition: border-color 0.14s ease, transform 0.14s ease;
+      transition:
+        border-color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+      will-change: transform;
     }
 
     .entry:active {
-      transform: scale(0.99);
+      transform: scale(0.97);
       border-color: var(--blue-glow);
+    }
+
+    /* Tap gesture animation before drawer opens */
+    .entry.is-opening {
+      animation: cardPopGesture 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border-color: var(--blue-glow);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue-glow) 35%, transparent),
+                  0 10px 24px rgba(0, 0, 0, 0.28);
+      z-index: 2;
+    }
+
+    @keyframes cardPopGesture {
+      0% { transform: scale(1); }
+      38% { transform: scale(0.965); }
+      72% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    .tap-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.38) 0%, rgba(96, 165, 250, 0) 70%);
+      pointer-events: none;
+      animation: rippleExpand 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
     }
 
     .entry-left {
@@ -345,6 +394,8 @@
       flex-direction: column;
       gap: 4px;
       min-width: 0;
+      position: relative;
+      z-index: 1;
     }
 
     .code {
@@ -372,6 +423,8 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
+      position: relative;
+      z-index: 1;
     }
 
     .s-confirmed { color: var(--ok); background: var(--ok-bg); }
@@ -396,19 +449,27 @@
 
     .foot-bar strong { color: var(--ink); }
 
-    /* Mobile Bottom Sheet Inspector */
+    /* Mobile Bottom Sheet Inspector with smooth open/close motion & swipe-down support */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 13, 0.74);
+      background: rgba(5, 8, 13, 0.72);
       backdrop-filter: blur(6px);
-      display: none;
+      display: flex;
       align-items: flex-end;
       justify-content: center;
       z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    .drawer-backdrop.open { display: flex; }
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .drawer {
       width: 100%;
@@ -416,19 +477,37 @@
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 22px 22px 0 0;
-      padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+      padding: 14px 18px calc(20px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 14px;
       box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.65);
+      transform: translateY(105%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .drawer-backdrop.open .drawer {
+      transform: translateY(0);
+    }
+
+    .drawer.dragging {
+      transition: none;
+    }
+
+    .sheet-handle-wrap {
+      padding: 4px 0 6px;
+      cursor: grab;
+      display: flex;
+      justify-content: center;
     }
 
     .sheet-handle {
-      width: 40px;
-      height: 4px;
+      width: 44px;
+      height: 5px;
       border-radius: 999px;
       background: var(--line);
-      margin: 0 auto 2px;
     }
 
     .drawer-head {
@@ -457,6 +536,11 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .close-btn:active {
+      transform: scale(0.94);
     }
 
     .spec-grid {
@@ -524,6 +608,11 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
     }
 
     .copy-note {
@@ -557,6 +646,11 @@
       font-weight: 700;
       padding: 8px 6px;
       border-radius: 11px;
+      transition: transform 0.12s ease;
+    }
+
+    .dock-link:active {
+      transform: scale(0.95);
     }
 
     .dock-link.active {
@@ -607,6 +701,17 @@
     #themeCheck:checked ~ .frame .label-dark,
     body.light-mode .icon-moon,
     body.light-mode .label-dark { display: inline-block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entry,
+      .entry.is-opening,
+      .tap-ripple,
+      .drawer,
+      .drawer-backdrop {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -662,7 +767,7 @@
       <div class="meter-track"><div class="meter-fill"></div></div>
       <div class="vel-foot">
         <span>Closed Dec 27, 2026</span>
-        <span>Updated 08:08 EAT</span>
+        <span>Updated 08:13 EAT</span>
       </div>
     </section>
 
@@ -924,8 +1029,10 @@
   </main>
 
   <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerCode">
-    <div class="drawer">
-      <div class="sheet-handle"></div>
+    <div class="drawer" id="drawerSheet">
+      <div class="sheet-handle-wrap" id="dragHandle">
+        <div class="sheet-handle"></div>
+      </div>
       <div class="drawer-head">
         <div>
           <div class="eyebrow">Booking Inspector • Batch #01 (Closed)</div>
@@ -962,6 +1069,8 @@
   <script>
     const checkbox = document.getElementById("themeCheck");
     const backdrop = document.getElementById("drawerBackdrop");
+    const sheet = document.getElementById("drawerSheet");
+    const dragHandle = document.getElementById("dragHandle");
     const closeBtn = document.getElementById("closeDrawer");
     const copyBtn = document.getElementById("copyCodeBtn");
     const copyNote = document.getElementById("copyNote");
@@ -973,6 +1082,8 @@
     const drawerChannel = document.getElementById("drawerChannel");
     const drawerNote = document.getElementById("drawerNote");
 
+    let openTimer = null;
+
     function applyTheme(isLight) {
       document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
       document.body.classList.toggle("light-mode", isLight);
@@ -982,20 +1093,60 @@
       checkbox.addEventListener("change", () => applyTheme(checkbox.checked));
     }
 
+    function createRipple(el, event) {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "tap-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+
+      const clientX = event.clientX || rect.left + rect.width / 2;
+      const clientY = event.clientY || rect.top + rect.height / 2;
+
+      ripple.style.left = `${clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${clientY - rect.top - size / 2}px`;
+
+      el.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    }
+
+    function openDrawerFor(btn) {
+      drawerCode.textContent = btn.dataset.full || btn.dataset.code;
+      drawerStatus.textContent = btn.dataset.label;
+      drawerPack.textContent = btn.dataset.pack;
+      drawerTime.textContent = btn.dataset.time;
+      drawerChannel.textContent = `${btn.dataset.desk} • ${btn.dataset.channel}`;
+      drawerNote.textContent = btn.dataset.note;
+      copyNote.textContent = "";
+
+      sheet.style.transform = "";
+      backdrop.classList.add("open");
+    }
+
     document.querySelectorAll(".entry").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        drawerCode.textContent = btn.dataset.full || btn.dataset.code;
-        drawerStatus.textContent = btn.dataset.label;
-        drawerPack.textContent = btn.dataset.pack;
-        drawerTime.textContent = btn.dataset.time;
-        drawerChannel.textContent = `${btn.dataset.desk} • ${btn.dataset.channel}`;
-        drawerNote.textContent = btn.dataset.note;
-        copyNote.textContent = "";
-        backdrop.classList.add("open");
+      btn.addEventListener("click", (e) => {
+        // Clear any pending open animation
+        if (openTimer) clearTimeout(openTimer);
+        document.querySelectorAll(".entry.is-opening").forEach((el) => el.classList.remove("is-opening"));
+
+        // Optional subtle haptic pulse on supported phones
+        if (navigator.vibrate) navigator.vibrate(12);
+
+        // Trigger ripple + pop gesture before opening the sheet
+        createRipple(btn, e);
+        void btn.offsetWidth; // restart animation cleanly
+        btn.classList.add("is-opening");
+
+        openTimer = setTimeout(() => {
+          openDrawerFor(btn);
+          setTimeout(() => btn.classList.remove("is-opening"), 180);
+        }, 170);
       });
     });
 
     function closeDrawer() {
+      sheet.style.transform = "";
       backdrop.classList.remove("open");
     }
 
@@ -1005,6 +1156,37 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeDrawer();
+    });
+
+    // Swipe-down gesture to close bottom sheet on mobile
+    let startY = 0;
+    let currentY = 0;
+    let isDragging = false;
+
+    dragHandle.addEventListener("touchstart", (e) => {
+      startY = e.touches[0].clientY;
+      currentY = startY;
+      isDragging = true;
+      sheet.classList.add("dragging");
+    }, { passive: true });
+
+    dragHandle.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      currentY = e.touches[0].clientY;
+      const delta = Math.max(0, currentY - startY);
+      sheet.style.transform = `translateY(${delta}px)`;
+    }, { passive: true });
+
+    dragHandle.addEventListener("touchend", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      sheet.classList.remove("dragging");
+      const delta = currentY - startY;
+      if (delta > 85) {
+        closeDrawer();
+      } else {
+        sheet.style.transform = "";
+      }
     });
 
     copyBtn.addEventListener("click", async () => {
