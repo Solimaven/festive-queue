@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>FESTIVE 50% — Queue Console (Mobile) | Allies Investors Tanzania</title>
+  <title>FESTIVE 50% — Queue Console (Closed / Full) | Allies Investors Tanzania</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -24,6 +24,9 @@
       --prod-bg: rgba(59, 130, 246, 0.16);
       --warn: #fbbf24;
       --warn-bg: rgba(245, 158, 11, 0.16);
+      --closed: #f87171;
+      --closed-bg: rgba(239, 68, 68, 0.15);
+      --closed-line: rgba(248, 113, 113, 0.34);
     }
 
     * {
@@ -113,26 +116,26 @@
       flex-shrink: 0;
     }
 
-    .pill-live {
+    .pill-closed {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ok);
-      background: var(--ok-bg);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--closed);
+      background: var(--closed-bg);
+      border: 1px solid var(--closed-line);
       white-space: nowrap;
     }
 
-    .pulse {
+    .dot-closed {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      background: var(--closed);
     }
 
     .theme-toggle {
@@ -151,6 +154,43 @@
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
+    }
+
+    .closed-banner {
+      background: var(--closed-bg);
+      border: 1px solid var(--closed-line);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .closed-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--closed);
+    }
+
+    .closed-banner-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--panel-2) 70%, transparent);
+      border: 1px solid var(--closed-line);
+    }
+
+    .closed-banner p {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: 0.92;
     }
 
     .kpi-matrix {
@@ -189,7 +229,7 @@
     .kpi-tile.accent .k-num { color: var(--code-ink); }
     .kpi-tile.ok .k-num { color: var(--ok); }
     .kpi-tile.prod .k-num { color: var(--prod); }
-    .kpi-tile.warn .k-num { color: var(--warn); }
+    .kpi-tile.warn .k-num { color: var(--closed); }
 
     .velocity-card {
       background: var(--panel-2);
@@ -220,7 +260,7 @@
     }
 
     .meter-fill {
-      width: 69.2%;
+      width: 100%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--blue-glow), var(--ok));
@@ -268,7 +308,7 @@
     #tabAll:checked ~ .frame label[for="tabAll"],
     #tabConfirmed:checked ~ .frame label[for="tabConfirmed"],
     #tabProd:checked ~ .frame label[for="tabProd"],
-    #tabPending:checked ~ .frame label[for="tabPending"] {
+    #tabWaitlist:checked ~ .frame label[for="tabWaitlist"] {
       background: var(--blue);
       color: #fff;
     }
@@ -336,11 +376,11 @@
 
     .s-confirmed { color: var(--ok); background: var(--ok-bg); }
     .s-production { color: var(--prod); background: var(--prod-bg); }
-    .s-pending { color: var(--warn); background: var(--warn-bg); }
+    .s-closed { color: var(--closed); background: var(--closed-bg); }
 
     #tabConfirmed:checked ~ .frame .entry:not([data-status="confirmed"]),
     #tabProd:checked ~ .frame .entry:not([data-status="production"]),
-    #tabPending:checked ~ .frame .entry:not([data-status="pending"]) {
+    #tabWaitlist:checked ~ .frame .entry:not([data-status="closed"]) {
       display: none;
     }
 
@@ -553,6 +593,9 @@
       --prod-bg: rgba(27, 78, 162, 0.12);
       --warn: #b45309;
       --warn-bg: rgba(217, 119, 6, 0.14);
+      --closed: #b91c1c;
+      --closed-bg: rgba(220, 38, 38, 0.11);
+      --closed-line: rgba(185, 28, 28, 0.28);
     }
 
     #themeCheck:checked ~ .frame .icon-sun,
@@ -571,7 +614,7 @@
   <input type="radio" name="queueFilter" id="tabAll" class="sr-radio" checked />
   <input type="radio" name="queueFilter" id="tabConfirmed" class="sr-radio" />
   <input type="radio" name="queueFilter" id="tabProd" class="sr-radio" />
-  <input type="radio" name="queueFilter" id="tabPending" class="sr-radio" />
+  <input type="radio" name="queueFilter" id="tabWaitlist" class="sr-radio" />
 
   <main class="frame">
     <header class="cmd-bar">
@@ -581,7 +624,7 @@
       </div>
 
       <div class="cmd-actions">
-        <span class="pill-live"><span class="pulse"></span>Live</span>
+        <span class="pill-closed"><span class="dot-closed"></span>Closed</span>
         <label for="themeCheck" class="theme-toggle" id="themeToggle">
           <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -596,52 +639,76 @@
       </div>
     </header>
 
+    <section class="closed-banner" aria-label="Offer status notice">
+      <div class="closed-banner-top">
+        <span>Batch #01 Full — Offer Closed</span>
+        <span class="closed-banner-tag">Dec 27, 2026</span>
+      </div>
+      <p>All 30 FESTIVE 50% slots are now filled and locked. New bookings are closed; message the WhatsApp desk to join the Batch #02 waitlist or standard rates.</p>
+    </section>
+
     <section class="kpi-matrix">
-      <div class="kpi-tile accent"><div class="k-label">Total</div><div class="k-num">26</div></div>
-      <div class="kpi-tile ok"><div class="k-label">Confirmed</div><div class="k-num">18</div></div>
-      <div class="kpi-tile prod"><div class="k-label">In Prod</div><div class="k-num">5</div></div>
-      <div class="kpi-tile warn"><div class="k-label">Pending</div><div class="k-num">3</div></div>
+      <div class="kpi-tile accent"><div class="k-label">Capacity</div><div class="k-num">30 / 30</div></div>
+      <div class="kpi-tile ok"><div class="k-label">Confirmed</div><div class="k-num">24</div></div>
+      <div class="kpi-tile prod"><div class="k-label">In Prod</div><div class="k-num">6</div></div>
+      <div class="kpi-tile warn"><div class="k-label">Open Slots</div><div class="k-num">0</div></div>
     </section>
 
     <section class="velocity-card">
       <div class="vel-head">
-        <strong>Settlement Ratio</strong>
-        <span>18 / 26 Paid (69%)</span>
+        <strong>Batch Allocation</strong>
+        <span>30 / 30 Locked (100% Full)</span>
       </div>
       <div class="meter-track"><div class="meter-fill"></div></div>
       <div class="vel-foot">
-        <span>Day 3 • Dec 21–31, 2026</span>
-        <span>Updated 08:45 EAT</span>
+        <span>Closed Dec 27, 2026</span>
+        <span>Updated 08:08 EAT</span>
       </div>
     </section>
 
     <section class="tabs-wrap">
       <div class="tabs" role="tablist" aria-label="Filter bookings by status">
-        <label for="tabAll" class="tab-btn">All (26)</label>
-        <label for="tabConfirmed" class="tab-btn">Confirmed (18)</label>
-        <label for="tabProd" class="tab-btn">In Prod (5)</label>
-        <label for="tabPending" class="tab-btn">Pending (3)</label>
+        <label for="tabAll" class="tab-btn">All (30)</label>
+        <label for="tabConfirmed" class="tab-btn">Confirmed (24)</label>
+        <label for="tabProd" class="tab-btn">In Prod (6)</label>
+        <label for="tabWaitlist" class="tab-btn">Released (0)</label>
       </div>
     </section>
 
     <section class="queue-list" id="queueList">
-      <button type="button" class="entry" data-status="pending" data-code="F50-8M4K1 • U**** Cosmetics" data-pack="Social Packs" data-time="Today, 08:32 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Morning inquiry logged; deposit link shared via WhatsApp.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-8M4K1 • U**** Cosmetics" data-full="F50-8M4K1 • Uzuri Cosmetics" data-pack="Social Packs" data-time="Dec 26, 21:10 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Final settlement cleared; Batch #01 reached 30/30 capacity.">
         <div class="entry-left">
           <div class="code">F50-8M4K1 • U**** Cosmetics</div>
-          <div class="meta">Social Packs • Today, 08:32 EAT</div>
-        </div>
-        <span class="status s-pending">Pending Pay</span>
-      </button>
-
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-3R9N6 • W**** Car Wash" data-pack="Poster Pack" data-time="Today, 08:14 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Early morning settlement verified; queued for print &amp; story layout.">
-        <div class="entry-left">
-          <div class="code">F50-3R9N6 • W**** Car Wash</div>
-          <div class="meta">Poster Pack • Today, 08:14 EAT</div>
+          <div class="meta">Social Packs • Dec 26, 21:10 EAT</div>
         </div>
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="production" data-code="F50-6T2P8 • V**** Interiors" data-pack="Logo / Brand ID" data-time="Dec 22, 21:40 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Concept grid sketching underway for primary wordmark.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-5V8R9 • Z**** Supplies" data-full="F50-5V8R9 • Zaka Supplies" data-pack="Social Packs" data-time="Dec 26, 18:05 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Balance verified prior to cutoff; slot locked in Batch #01.">
+        <div class="entry-left">
+          <div class="code">F50-5V8R9 • Z**** Supplies</div>
+          <div class="meta">Social Packs • Dec 26, 18:05 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="production" data-code="F50-4N8K2 • S**** Family" data-full="F50-4N8K2 • Swahili Family" data-pack="Social Pack" data-time="Dec 26, 15:22 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Brief approved; Social Pack assets currently in production.">
+        <div class="entry-left">
+          <div class="code">F50-4N8K2 • S**** Family</div>
+          <div class="meta">Social Pack • Dec 26, 15:22 EAT</div>
+        </div>
+        <span class="status s-production">In Production</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-3R9N6 • W**** Car Wash" data-full="F50-3R9N6 • Wema Car Wash" data-pack="Poster Pack" data-time="Dec 23, 08:14 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Settlement verified; queued for print &amp; story layout.">
+        <div class="entry-left">
+          <div class="code">F50-3R9N6 • W**** Car Wash</div>
+          <div class="meta">Poster Pack • Dec 23, 08:14 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="production" data-code="F50-6T2P8 • V**** Interiors" data-full="F50-6T2P8 • Vuma Interiors" data-pack="Logo / Brand ID" data-time="Dec 22, 21:40 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Concept grid sketching underway for primary wordmark.">
         <div class="entry-left">
           <div class="code">F50-6T2P8 • V**** Interiors</div>
           <div class="meta">Logo / Brand ID • Dec 22, 21:40 EAT</div>
@@ -649,7 +716,7 @@
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-9K5D2 • F**** Grill TZ" data-pack="Promo Art Pack" data-time="Dec 22, 20:55 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Menu promo assets confirmed; creative kickoff scheduled.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-9K5D2 • F**** Grill TZ" data-full="F50-9K5D2 • Flame Grill TZ" data-pack="Promo Art Pack" data-time="Dec 22, 20:55 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Menu promo assets confirmed; creative kickoff scheduled.">
         <div class="entry-left">
           <div class="code">F50-9K5D2 • F**** Grill TZ</div>
           <div class="meta">Promo Art Pack • Dec 22, 20:55 EAT</div>
@@ -657,7 +724,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-2L7W4 • Q**** Electronics" data-pack="Social Packs" data-time="Dec 22, 20:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled late evening; product shots received.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2L7W4 • Q**** Electronics" data-full="F50-2L7W4 • Quantum Electronics" data-pack="Social Packs" data-time="Dec 22, 20:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled; product shots received.">
         <div class="entry-left">
           <div class="code">F50-2L7W4 • Q**** Electronics</div>
           <div class="meta">Social Packs • Dec 22, 20:18 EAT</div>
@@ -665,7 +732,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-5X1C9 • Y**** Opticians" data-pack="Poster Pack" data-time="Dec 22, 19:47 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Deposit confirmed; festive discount copy approved.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-5X1C9 • Y**** Opticians" data-full="F50-5X1C9 • Yasmin Opticians" data-pack="Poster Pack" data-time="Dec 22, 19:47 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Deposit confirmed; festive discount copy approved.">
         <div class="entry-left">
           <div class="code">F50-5X1C9 • Y**** Opticians</div>
           <div class="meta">Poster Pack • Dec 22, 19:47 EAT</div>
@@ -673,7 +740,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-7N3J5 • I**** Catering" data-pack="Promo Art Pack" data-time="Dec 22, 19:10 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Batch #01 slot locked; brief verified by desk.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-7N3J5 • I**** Catering" data-full="F50-7N3J5 • Imani Catering" data-pack="Promo Art Pack" data-time="Dec 22, 19:10 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Batch #01 slot locked; brief verified by desk.">
         <div class="entry-left">
           <div class="code">F50-7N3J5 • I**** Catering</div>
           <div class="meta">Promo Art Pack • Dec 22, 19:10 EAT</div>
@@ -681,7 +748,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-4B8H3 • E**** Pharmacy II" data-pack="Logo / Brand ID" data-time="Dec 22, 18:28 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Second branch identity refresh confirmed and queued.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-4B8H3 • E**** Pharmacy II" data-full="F50-4B8H3 • Elimu Pharmacy II" data-pack="Logo / Brand ID" data-time="Dec 22, 18:28 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Second branch identity refresh confirmed and queued.">
         <div class="entry-left">
           <div class="code">F50-4B8H3 • E**** Pharmacy II</div>
           <div class="meta">Logo / Brand ID • Dec 22, 18:28 EAT</div>
@@ -689,7 +756,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="production" data-code="F50-7C4M2 • H**** Studio" data-pack="Promo Art Pack" data-time="Dec 22, 17:52 EAT" data-label="In Production" data-channel="Manual WhatsApp Log" data-desk="Mbeya Desk" data-note="Brief received; first draft layout in progress.">
+      <button type="button" class="entry" data-status="production" data-code="F50-7C4M2 • H**** Studio" data-full="F50-7C4M2 • Horizon Studio" data-pack="Promo Art Pack" data-time="Dec 22, 17:52 EAT" data-label="In Production" data-channel="Manual WhatsApp Log" data-desk="Mbeya Desk" data-note="Brief received; first draft layout in progress.">
         <div class="entry-left">
           <div class="code">F50-7C4M2 • H**** Studio</div>
           <div class="meta">Promo Art Pack • Dec 22, 17:52 EAT</div>
@@ -697,15 +764,7 @@
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="pending" data-code="F50-5V8R9 • Z**** Supplies" data-pack="Social Packs" data-time="Dec 22, 16:40 EAT" data-label="Pending Pay" data-channel="Awaiting Lipa Namba" data-desk="DSM Desk" data-note="Same-day lock window active; receipt pending verification.">
-        <div class="entry-left">
-          <div class="code">F50-5V8R9 • Z**** Supplies</div>
-          <div class="meta">Social Packs • Dec 22, 16:40 EAT</div>
-        </div>
-        <span class="status s-pending">Pending Pay</span>
-      </button>
-
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-2K6N1 • C**** Pharmacy" data-pack="Logo / Brand ID" data-time="Dec 22, 15:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot locked in Batch #01; queued for creative kickoff.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2K6N1 • C**** Pharmacy" data-full="F50-2K6N1 • CarePlus Pharmacy" data-pack="Logo / Brand ID" data-time="Dec 22, 15:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot locked in Batch #01; queued for creative kickoff.">
         <div class="entry-left">
           <div class="code">F50-2K6N1 • C**** Pharmacy</div>
           <div class="meta">Logo / Brand ID • Dec 22, 15:18 EAT</div>
@@ -713,7 +772,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-8W3T4 • O**** Express TZ" data-pack="Poster Pack" data-time="Dec 22, 13:45 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Payment logged; print &amp; story specs confirmed.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-8W3T4 • O**** Express TZ" data-full="F50-8W3T4 • Orbit Express TZ" data-pack="Poster Pack" data-time="Dec 22, 13:45 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Payment logged; print &amp; story specs confirmed.">
         <div class="entry-left">
           <div class="code">F50-8W3T4 • O**** Express TZ</div>
           <div class="meta">Poster Pack • Dec 22, 13:45 EAT</div>
@@ -721,7 +780,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-9T4K6 • E**** Logistics" data-pack="Logo / Brand ID" data-time="Dec 22, 11:34 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled; moved from Pending Pay to Confirmed.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-9T4K6 • E**** Logistics" data-full="F50-9T4K6 • EastWay Logistics" data-pack="Logo / Brand ID" data-time="Dec 22, 11:34 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Settled and locked in Batch #01.">
         <div class="entry-left">
           <div class="code">F50-9T4K6 • E**** Logistics</div>
           <div class="meta">Logo / Brand ID • Dec 22, 11:34 EAT</div>
@@ -729,7 +788,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-3W7P1 • L**** Boutique" data-pack="Social Packs" data-time="Dec 22, 11:12 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed for Batch #01 carousel &amp; story deliverables.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-3W7P1 • L**** Boutique" data-full="F50-3W7P1 • Lindi Boutique" data-pack="Social Packs" data-time="Dec 22, 11:12 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed for Batch #01 carousel &amp; story deliverables.">
         <div class="entry-left">
           <div class="code">F50-3W7P1 • L**** Boutique</div>
           <div class="meta">Social Packs • Dec 22, 11:12 EAT</div>
@@ -737,7 +796,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="production" data-code="F50-6R2M8 • P**** Coffee Bar" data-pack="Poster Pack" data-time="Dec 22, 10:48 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Typography grid locked; export check queued.">
+      <button type="button" class="entry" data-status="production" data-code="F50-6R2M8 • P**** Coffee Bar" data-full="F50-6R2M8 • Peak Coffee Bar" data-pack="Poster Pack" data-time="Dec 22, 10:48 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Typography grid locked; export check queued.">
         <div class="entry-left">
           <div class="code">F50-6R2M8 • P**** Coffee Bar</div>
           <div class="meta">Poster Pack • Dec 22, 10:48 EAT</div>
@@ -745,7 +804,7 @@
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Y5J9 • G**** Auto Parts" data-pack="Promo Art Pack" data-time="Dec 22, 10:15 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot secured; reference assets logged.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Y5J9 • G**** Auto Parts" data-full="F50-1Y5J9 • GoldStar Auto Parts" data-pack="Promo Art Pack" data-time="Dec 22, 10:15 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Slot secured; reference assets logged.">
         <div class="entry-left">
           <div class="code">F50-1Y5J9 • G**** Auto Parts</div>
           <div class="meta">Promo Art Pack • Dec 22, 10:15 EAT</div>
@@ -753,7 +812,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-8K3P2 • M**** Mini Mart" data-pack="Social Packs" data-time="Dec 21, 19:21 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-8K3P2 • M**** Mini Mart" data-full="F50-8K3P2 • Mwanga Mini Mart" data-pack="Social Packs" data-time="Dec 21, 19:21 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-8K3P2 • M**** Mini Mart</div>
           <div class="meta">Social Packs • Dec 21, 19:21 EAT</div>
@@ -761,7 +820,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-4M9R7 • K**** Bakery TZ" data-pack="Poster Pack" data-time="Dec 21, 19:08 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-4M9R7 • K**** Bakery TZ" data-full="F50-4M9R7 • Karibu Bakery TZ" data-pack="Poster Pack" data-time="Dec 21, 19:08 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-4M9R7 • K**** Bakery TZ</div>
           <div class="meta">Poster Pack • Dec 21, 19:08 EAT</div>
@@ -769,7 +828,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-2X6N5 • S**** Salon &amp; Spa" data-pack="Logo / Brand ID" data-time="Dec 21, 18:54 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2X6N5 • S**** Salon &amp; Spa" data-full="F50-2X6N5 • Safari Salon &amp; Spa" data-pack="Logo / Brand ID" data-time="Dec 21, 18:54 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-2X6N5 • S**** Salon &amp; Spa</div>
           <div class="meta">Logo / Brand ID • Dec 21, 18:54 EAT</div>
@@ -777,7 +836,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="production" data-code="F50-9Q4T8 • B**** Hardware" data-pack="Promo Art Pack" data-time="Dec 21, 18:36 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Active revision cycle on banner formats.">
+      <button type="button" class="entry" data-status="production" data-code="F50-9Q4T8 • B**** Hardware" data-full="F50-9Q4T8 • Baraka Hardware" data-pack="Promo Art Pack" data-time="Dec 21, 18:36 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Active revision cycle on banner formats.">
         <div class="entry-left">
           <div class="code">F50-9Q4T8 • B**** Hardware</div>
           <div class="meta">Promo Art Pack • Dec 21, 18:36 EAT</div>
@@ -785,7 +844,7 @@
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-7H2W3 • N**** Thrift Hub" data-pack="Social Packs" data-time="Dec 21, 18:19 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-7H2W3 • N**** Thrift Hub" data-full="F50-7H2W3 • Neema Thrift Hub" data-pack="Social Packs" data-time="Dec 21, 18:19 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-7H2W3 • N**** Thrift Hub</div>
           <div class="meta">Social Packs • Dec 21, 18:19 EAT</div>
@@ -793,7 +852,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-5J8L1 • A**** Bites Mbeya" data-pack="Poster Pack" data-time="Dec 21, 18:02 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-5J8L1 • A**** Bites Mbeya" data-full="F50-5J8L1 • Asante Bites Mbeya" data-pack="Poster Pack" data-time="Dec 21, 18:02 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-5J8L1 • A**** Bites Mbeya</div>
           <div class="meta">Poster Pack • Dec 21, 18:02 EAT</div>
@@ -801,7 +860,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="production" data-code="F50-3D7C4 • R**** Mobile Care" data-pack="Logo / Brand ID" data-time="Dec 21, 17:45 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Mark construction &amp; monochrome test in progress.">
+      <button type="button" class="entry" data-status="production" data-code="F50-3D7C4 • R**** Mobile Care" data-full="F50-3D7C4 • Rafiki Mobile Care" data-pack="Logo / Brand ID" data-time="Dec 21, 17:45 EAT" data-label="In Production" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Mark construction &amp; monochrome test in progress.">
         <div class="entry-left">
           <div class="code">F50-3D7C4 • R**** Mobile Care</div>
           <div class="meta">Logo / Brand ID • Dec 21, 17:45 EAT</div>
@@ -809,7 +868,7 @@
         <span class="status s-production">In Production</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-6P2V9 • T**** Agro Vet" data-pack="Promo Art Pack" data-time="Dec 21, 17:31 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-6P2V9 • T**** Agro Vet" data-full="F50-6P2V9 • Tukuyu Agro Vet" data-pack="Promo Art Pack" data-time="Dec 21, 17:31 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-6P2V9 • T**** Agro Vet</div>
           <div class="meta">Promo Art Pack • Dec 21, 17:31 EAT</div>
@@ -817,7 +876,7 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Z5M8 • D**** Tailoring" data-pack="Social Packs" data-time="Dec 21, 17:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-1Z5M8 • D**** Tailoring" data-full="F50-1Z5M8 • DarLine Tailoring" data-pack="Social Packs" data-time="Dec 21, 17:18 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 evening intake.">
         <div class="entry-left">
           <div class="code">F50-1Z5M8 • D**** Tailoring</div>
           <div class="meta">Social Packs • Dec 21, 17:18 EAT</div>
@@ -825,18 +884,42 @@
         <span class="status s-confirmed">Confirmed</span>
       </button>
 
-      <button type="button" class="entry" data-status="pending" data-code="F50-4N8K2 • J**** Fresh Mart" data-pack="Logo / Brand ID" data-time="Dec 21, 17:05 EAT" data-label="Pending Pay" data-channel="Follow-up Queued" data-desk="Mbeya Desk" data-note="Awaiting final balance confirmation from desk.">
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-2R9K4 • K**** Home Decor" data-full="F50-2R9K4 • Kijani Home Decor" data-pack="Poster Pack" data-time="Dec 21, 16:50 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 afternoon intake.">
         <div class="entry-left">
-          <div class="code">F50-4N8K2 • J**** Fresh Mart</div>
-          <div class="meta">Logo / Brand ID • Dec 21, 17:05 EAT</div>
+          <div class="code">F50-2R9K4 • K**** Home Decor</div>
+          <div class="meta">Poster Pack • Dec 21, 16:50 EAT</div>
         </div>
-        <span class="status s-pending">Pending Pay</span>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-7M3X1 • J**** Fresh Market" data-full="F50-7M3X1 • Jambo Fresh Market" data-pack="Promo Art Pack" data-time="Dec 21, 16:28 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 afternoon intake.">
+        <div class="entry-left">
+          <div class="code">F50-7M3X1 • J**** Fresh Market</div>
+          <div class="meta">Promo Art Pack • Dec 21, 16:28 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-5L8C2 • V**** Fitness Lab" data-full="F50-5L8C2 • Vitality Fitness Lab" data-pack="Social Pack" data-time="Dec 21, 16:04 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="DSM Desk" data-note="Confirmed on Day 1 afternoon intake.">
+        <div class="entry-left">
+          <div class="code">F50-5L8C2 • V**** Fitness Lab</div>
+          <div class="meta">Social Pack • Dec 21, 16:04 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
+      </button>
+
+      <button type="button" class="entry" data-status="confirmed" data-code="F50-9B4N7 • M**** Event Rentals" data-full="F50-9B4N7 • Mawazo Event Rentals" data-pack="Logo / Brand ID" data-time="Dec 21, 15:40 EAT" data-label="Confirmed" data-channel="Manual Log Verified" data-desk="Mbeya Desk" data-note="Confirmed on Day 1 opening intake.">
+        <div class="entry-left">
+          <div class="code">F50-9B4N7 • M**** Event Rentals</div>
+          <div class="meta">Logo / Brand ID • Dec 21, 15:40 EAT</div>
+        </div>
+        <span class="status s-confirmed">Confirmed</span>
       </button>
     </section>
 
     <footer class="foot-bar">
       <span>Portal: <strong>linktr.ee/alliesinvestorstz</strong></span>
-      <span>Desk WhatsApp: <strong>+255 769 567 263</strong></span>
+      <span>Waitlist &amp; Desk WhatsApp: <strong>+255 769 567 263</strong></span>
     </footer>
   </main>
 
@@ -845,22 +928,22 @@
       <div class="sheet-handle"></div>
       <div class="drawer-head">
         <div>
-          <div class="eyebrow">Booking Inspector • Batch #01</div>
-          <div class="drawer-code" id="drawerCode">F50-8M4K1 • U**** Cosmetics</div>
+          <div class="eyebrow">Booking Inspector • Batch #01 (Closed)</div>
+          <div class="drawer-code" id="drawerCode">F50-8M4K1 • Uzuri Cosmetics</div>
         </div>
         <button type="button" class="close-btn" id="closeDrawer">Close</button>
       </div>
 
       <div class="spec-grid">
-        <div class="spec-box"><span>Status</span><strong id="drawerStatus">Pending Pay</strong></div>
+        <div class="spec-box"><span>Status</span><strong id="drawerStatus">Confirmed</strong></div>
         <div class="spec-box"><span>Package</span><strong id="drawerPack">Social Packs</strong></div>
-        <div class="spec-box"><span>Logged</span><strong id="drawerTime">Today, 08:32 EAT</strong></div>
-        <div class="spec-box"><span>Desk / Channel</span><strong id="drawerChannel">DSM Desk • Awaiting Lipa Namba</strong></div>
+        <div class="spec-box"><span>Logged</span><strong id="drawerTime">Dec 26, 21:10 EAT</strong></div>
+        <div class="spec-box"><span>Desk / Channel</span><strong id="drawerChannel">DSM Desk • Manual Log Verified</strong></div>
       </div>
 
       <div class="checklist">
         <strong>Ops Note</strong>
-        <p id="drawerNote">Morning inquiry logged; deposit link shared via WhatsApp.</p>
+        <p id="drawerNote">Final settlement cleared; Batch #01 reached 30/30 capacity.</p>
       </div>
 
       <div class="drawer-actions">
@@ -872,7 +955,7 @@
 
   <nav class="mobile-dock" aria-label="Mobile quick actions">
     <a class="dock-link active" href="#queueList">Queue</a>
-    <a class="dock-link" href="https://wa.me/255769567263" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="dock-link" href="https://wa.me/255769567263?text=Hello%20Allies%20Investors%20TZ%2C%20please%20add%20me%20to%20the%20FESTIVE%20Batch%20%2302%20waitlist." target="_blank" rel="noopener">Waitlist</a>
     <a class="dock-link" href="https://linktr.ee/alliesinvestorstz" target="_blank" rel="noopener">Portal</a>
   </nav>
 
@@ -901,7 +984,7 @@
 
     document.querySelectorAll(".entry").forEach((btn) => {
       btn.addEventListener("click", () => {
-        drawerCode.textContent = btn.dataset.code;
+        drawerCode.textContent = btn.dataset.full || btn.dataset.code;
         drawerStatus.textContent = btn.dataset.label;
         drawerPack.textContent = btn.dataset.pack;
         drawerTime.textContent = btn.dataset.time;
